@@ -48,7 +48,7 @@ A collection of electronics and embedded-system experiments:
 - 🤖 ESP32 OLED face bot
 - 📡 Sensor-based interactive projects
 
-![Arduino UNO](https://img.shields.io/badge/Arduino%20UNO-00979d?style=flat-square&logo=arduino&logoColor=white) ![ESP32](https://img.shields.io/badge/ESP32-e7352c?style=flat-square&logo=espressif&logoColor=white) ![C/C++](https://img.shields.io/badge/C/C++-00599c?style=flat-square&logo=cplusplus&logoColor=white) ![Sensors](https://img.shields.io/badge/Sensors-475569?style=flat-square) ![OLED / LCD](https://img.shields.io/badge/OLED%20/%20LCD-475569?style=flat-square)
+![Arduino UNO](https://img.shields.io/badge/Arduino%20UNO-00979d?style=flat-square&logo=arduino&logoColor=white) ![ESP32](https://img.shields.io/badge/ESP32-e7352c?style=flat-square&logo=espressif&logoColor=white) ![Sensors](https://img.shields.io/badge/Sensors-475569?style=flat-square) ![OLED / LCD](https://img.shields.io/badge/OLED%20/%20LCD-475569?style=flat-square)
 
 ---
 

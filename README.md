@@ -60,9 +60,19 @@
 
 <img src="docs/assets/svg/title_stack.svg" />
 
-<img src="https://skillicons.dev/icons?i=py,js,java,html,css,firebase,godot,unity,arduino,cpp,git,github,vscode,figma,linux&theme=dark&perline=8" />
+<img src="https://skillicons.dev/icons?i=py,js,cs,html,css,firebase,mongodb,mysql,godot,unity,blender,arduino,git,github,vscode,figma,linux,discord&theme=dark&perline=9" />
 
-<img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white" /> <img src="https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white" />
+<br/>
+
+<sub><b>🧠 AI TOOLS</b></sub>
+
+<img src="https://img.shields.io/badge/Claude-D97757?style=for-the-badge&logo=claude&logoColor=white" /> <img src="https://img.shields.io/badge/ChatGPT-10A37F?style=for-the-badge&logo=openai&logoColor=white" /> <img src="https://img.shields.io/badge/Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white" /> <img src="https://img.shields.io/badge/Antigravity-4285F4?style=for-the-badge&logo=google&logoColor=white" />
+
+<sub><b>🔧 HARDWARE · DATA · MUSIC</b></sub>
+
+<img src="https://img.shields.io/badge/KiCad-314CB0?style=for-the-badge&logo=kicad&logoColor=white" /> <img src="https://img.shields.io/badge/MySQL_Workbench-4479A1?style=for-the-badge&logo=mysql&logoColor=white" /> <img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white" /> <img src="https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white" />
+
+<img src="https://img.shields.io/badge/Suno_AI-111827?style=for-the-badge&logo=suno&logoColor=white" /> <img src="https://img.shields.io/badge/Music_Distribution-Indefy-F59E0B?style=for-the-badge" />
 
 <br/><br/>
 

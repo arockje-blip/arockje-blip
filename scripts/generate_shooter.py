@@ -6,7 +6,7 @@ A pixel jet flies under your GitHub contribution graph and shoots every active
 cell, LOW contribution level first and HIGH level last, then the board resets
 and the raid loops. Output is a single animated SVG (SMIL, works inside <img>).
 
-Usage:
+Usage (add --sprite path/to/ship.png to use your own pixel ship image):
     python scripts/generate_shooter.py --user YOUR_USERNAME --out docs/assets/svg/contrib_shooter.svg
     python scripts/generate_shooter.py --demo --out contrib_shooter.svg      # fake data preview
 """
@@ -73,7 +73,7 @@ def f(x):
     return f'{x:.5f}'
 
 
-def build(days, user):
+def build(days, user, sprite_path=None):
     dates = sorted(dt.date.fromisoformat(d) for d in days)
     first = dates[0]
     start = first - dt.timedelta(days=(first.weekday() + 1) % 7)  # back to Sunday
@@ -88,7 +88,17 @@ def build(days, user):
     x0 = (W - grid_w) / 2
     grid_bottom = GRID_TOP + 7 * STEP - GAP
     jet_top = grid_bottom + 42
-    H = jet_top + len(SPRITE) * PX + PX * 2 + 44
+    sprite_b64 = None
+    if sprite_path:
+        import base64, struct
+        data = open(sprite_path, 'rb').read()
+        sw, sh = struct.unpack('>II', data[16:24])
+        SC = 2
+        jet_w, jet_h = sw * SC, sh * SC
+        sprite_b64 = base64.b64encode(data).decode()
+    else:
+        jet_w, jet_h = len(SPRITE[0]) * PX, len(SPRITE) * PX
+    H = jet_top + jet_h + PX * 2 + 44
 
     # shooting order: low level -> high level, then left -> right
     shots = sorted([c for c in cells if c[2] > 0], key=lambda c: (c[2], c[0], c[1]))
@@ -159,7 +169,7 @@ def build(days, user):
                  f'values="0;1;0" keyTimes="0;{f((ft-0.04)/T)};{f((ft+0.05)/T)}"/></rect>')
 
     # jet
-    half = len(SPRITE[0]) * PX / 2
+    half = jet_w / 2
     sx0 = W / 2 - half
     pts, kts = [f'{sx0:.1f},{jet_top}'], [0.0]
     for s in shots:
@@ -173,13 +183,20 @@ def build(days, user):
     if n:
         o.append(f'<animateTransform attributeName="transform" type="translate" dur="{T:.2f}s" repeatCount="indefinite" '
                  f'values="{";".join(pts)}" keyTimes="{";".join(f(k) for k in kts)}"/>')
-    for r, line in enumerate(SPRITE):
-        for c, ch in enumerate(line):
-            if ch != '.':
-                o.append(f'<rect x="{c*PX}" y="{r*PX}" width="{PX}" height="{PX}" fill="{SPRITE_COLORS[ch]}"/>')
-    fy = len(SPRITE) * PX
-    o.append(f'<rect x="{5*PX}" y="{fy}" width="{3*PX}" height="{PX}" fill="#ff9f1c"><animate attributeName="opacity" values="1;0.3;1" dur="0.15s" repeatCount="indefinite"/></rect>')
-    o.append(f'<rect x="{6*PX}" y="{fy+PX}" width="{PX}" height="{PX}" fill="#facc15"><animate attributeName="opacity" values="0.2;1;0.2" dur="0.12s" repeatCount="indefinite"/></rect>')
+    if sprite_b64:
+        o.append(f'<image width="{jet_w}" height="{jet_h}" image-rendering="pixelated" style="image-rendering:pixelated" href="data:image/png;base64,{sprite_b64}"/>')
+        fy = jet_h
+        cxm = jet_w / 2
+        o.append(f'<rect x="{cxm-9}" y="{fy-2}" width="18" height="{PX}" fill="#ff9f1c"><animate attributeName="opacity" values="1;0.3;1" dur="0.15s" repeatCount="indefinite"/></rect>')
+        o.append(f'<rect x="{cxm-3}" y="{fy+1}" width="6" height="{PX}" fill="#facc15"><animate attributeName="opacity" values="0.2;1;0.2" dur="0.12s" repeatCount="indefinite"/></rect>')
+    else:
+        for r, line in enumerate(SPRITE):
+            for c, ch in enumerate(line):
+                if ch != '.':
+                    o.append(f'<rect x="{c*PX}" y="{r*PX}" width="{PX}" height="{PX}" fill="{SPRITE_COLORS[ch]}"/>')
+        fy = len(SPRITE) * PX
+        o.append(f'<rect x="{5*PX}" y="{fy}" width="{3*PX}" height="{PX}" fill="#ff9f1c"><animate attributeName="opacity" values="1;0.3;1" dur="0.15s" repeatCount="indefinite"/></rect>')
+        o.append(f'<rect x="{6*PX}" y="{fy+PX}" width="{PX}" height="{PX}" fill="#facc15"><animate attributeName="opacity" values="0.2;1;0.2" dur="0.12s" repeatCount="indefinite"/></rect>')
     o.append('</g>')
 
     # stage clear
@@ -207,9 +224,10 @@ def main():
     ap.add_argument('--user', default='player')
     ap.add_argument('--out', default='contrib_shooter.svg')
     ap.add_argument('--demo', action='store_true')
+    ap.add_argument('--sprite', default=None, help='optional PNG used as the jet')
     a = ap.parse_args()
     days = demo_days() if a.demo else fetch(a.user)
-    svg, n, T = build(days, a.user)
+    svg, n, T = build(days, a.user, a.sprite)
     with open(a.out, 'w', encoding='utf-8') as fh:
         fh.write(svg)
     print(f'wrote {a.out}: {n} shots, loop {T:.1f}s, source={"demo" if a.demo else "live"}')

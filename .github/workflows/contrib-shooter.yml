@@ -20,7 +20,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Generate shooter SVG
-        run: python scripts/generate_shooter.py --user ${{ github.repository_owner }} --out docs/assets/svg/contrib_shooter.svg
+        run: python scripts/generate_shooter.py --user ${{ github.repository_owner }} --sprite docs/assets/milano_sprite.png --out docs/assets/svg/contrib_shooter.svg
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
