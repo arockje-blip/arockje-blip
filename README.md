@@ -96,6 +96,22 @@
 
 <div align="center">
 
+<img src="docs/assets/svg/divider_dual.svg" width="100%" />
+
+</div>
+
+<div align="center">
+
+<img src="docs/assets/svg/title_shooter.svg" />
+
+<img src="docs/assets/svg/contrib_shooter.svg" />
+
+<sub>🕹️ The jet clears your contributions from low to high. Auto-updates daily with GitHub Actions.</sub>
+
+</div>
+
+<div align="center">
+
 <img src="docs/assets/svg/divider_equalizer.svg" width="100%" />
 
 </div>
