@@ -19,6 +19,8 @@ A desktop-based 3D training simulator for drone detection, classification, navig
 | **Team** | GLIT.Z (Team ID: 197242) |
 | **Status** | 🔥 In development |
 
+[🔗 See more →](https://github.com/arockje-blip?tab=repositories)
+
 ---
 
 ## 🏏 IPL Auction Management Website
@@ -29,6 +31,8 @@ An interactive IPL auction platform with player auctions, team creation and mana
 
 **Status:** 🔥 In development
 
+[🔗 See more →](https://github.com/arockje-blip?tab=repositories)
+
 ---
 
 ## 🎱 8 Ball Pool Web Game
@@ -36,6 +40,8 @@ An interactive IPL auction platform with player auctions, team creation and mana
 A browser-based 8-ball pool game with interactive gameplay, physics-based ball movement, responsive UI, sound effects and Firebase integration.
 
 ![HTML](https://img.shields.io/badge/HTML-e34f26?style=flat-square&logo=html5&logoColor=white) ![CSS](https://img.shields.io/badge/CSS-1572b6?style=flat-square&logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-f7df1e?style=flat-square&logo=javascript&logoColor=white) ![Firebase](https://img.shields.io/badge/Firebase-ffca28?style=flat-square&logo=firebase&logoColor=white)
+
+[🔗 See more →](https://github.com/arockje-blip?tab=repositories)
 
 ---
 
@@ -50,6 +56,8 @@ A collection of electronics and embedded-system experiments:
 
 ![Arduino UNO](https://img.shields.io/badge/Arduino%20UNO-00979d?style=flat-square&logo=arduino&logoColor=white) ![ESP32](https://img.shields.io/badge/ESP32-e7352c?style=flat-square&logo=espressif&logoColor=white) ![Sensors](https://img.shields.io/badge/Sensors-475569?style=flat-square) ![OLED / LCD](https://img.shields.io/badge/OLED%20/%20LCD-475569?style=flat-square)
 
+[🔗 See more →](https://github.com/arockje-blip?tab=repositories)
+
 ---
 
 ## ✍️ AJ_encoded: Lyrics & Creative Projects
@@ -57,6 +65,14 @@ A collection of electronics and embedded-system experiments:
 A creative identity dedicated to original lyric writing, musical expression and storytelling through words. See the [AJ_encoded page](CREATIVE.md).
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-aj--encoded.vercel.app-7c3aed?style=for-the-badge&logo=vercel&logoColor=white)](https://aj-encoded.vercel.app/)
+
+<div align="center">
+
+<a href="https://github.com/arockje-blip?tab=repositories"><img src="../assets/svg/btn_seemore.svg" /></a>
+
+<sub>More projects live on my GitHub: new repos are added regularly.</sub>
+
+</div>
 
 <div align="center">
 
